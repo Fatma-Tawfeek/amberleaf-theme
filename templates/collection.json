@@ -200,6 +200,53 @@
         "padding-block-end": 48
       }
     },
+    "section_hwHcyY": {
+      "type": "section",
+      "blocks": {
+        "collection_tabs_fA68De": {
+          "type": "collection-tabs",
+          "name": "Collection tabs",
+          "settings": {
+            "menu": "collection-tabs",
+            "show_count": true,
+            "label": "Collections"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "collection_tabs_fA68De"
+      ],
+      "name": "t:names.custom_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "main": {
       "type": "main-collection",
       "blocks": {
@@ -316,7 +363,7 @@
       },
       "settings": {
         "layout_type": "grid",
-        "product_card_size": "medium",
+        "product_card_size": "large",
         "mobile_product_card_size": "small",
         "enable_infinite_scroll": true,
         "products_per_page": 24,
@@ -334,6 +381,7 @@
   },
   "order": [
     "section",
+    "section_hwHcyY",
     "main"
   ]
 }
