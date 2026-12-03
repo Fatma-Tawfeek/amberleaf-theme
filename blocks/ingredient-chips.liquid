@@ -1,0 +1,37 @@
+{% doc %}
+  Shows the product's key ingredients (custom.key_ingredients) as chips.
+{% enddoc %}
+
+{%- assign ingredients = closest.product.metafields.custom.key_ingredients.value -%}
+
+{%- if ingredients != blank -%}
+  <ul class="ingredient-chips" {{ block.shopify_attributes }}>
+    {%- for ingredient in ingredients -%}
+      <li class="ingredient-chips__item">{{ ingredient }}</li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% stylesheet %}
+  .ingredient-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ingredient-chips__item {
+    padding: 8px 14px;
+    background: #F3EADD;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ingredient chips",
+  "presets": [{ "name": "Ingredient chips" }]
+}
+{% endschema %}

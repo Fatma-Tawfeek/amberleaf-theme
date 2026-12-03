@@ -1,0 +1,61 @@
+{% doc %}
+  Shows the product's skin types (custom.skin_type) as pill badges.
+{% enddoc %}
+
+{%- assign skin_types = closest.product.metafields.custom.skin_type.value -%}
+
+{%- if skin_types != blank -%}
+  <div class="skin-badges" {{ block.shopify_attributes }}>
+    {%- if block.settings.heading != blank -%}
+      <p class="skin-badges__heading">{{ block.settings.heading }}</p>
+    {%- endif -%}
+    <ul class="skin-badges__list">
+      {%- for type in skin_types -%}
+        <li class="skin-badges__item">{{ type }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .skin-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .skin-badges__heading {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .skin-badges__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .skin-badges__item {
+    padding: 6px 14px;
+    border: 1px solid var(--color-primary, #5B5E3A);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    color: var(--color-primary, #5B5E3A);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Skin type badges",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Suits these skin types"
+    }
+  ],
+  "presets": [{ "name": "Skin type badges" }]
+}
+{% endschema %}

@@ -1,0 +1,136 @@
+{% doc %}
+  Progress bar towards the free shipping threshold, based on the cart total.
+{% enddoc %}
+
+{%- liquid
+  assign threshold_cents = block.settings.threshold | times: 100
+  assign total = cart.total_price
+  assign remaining = threshold_cents | minus: total
+  assign percent = total | times: 100 | divided_by: threshold_cents
+  if percent > 100
+    assign percent = 100
+  endif
+  assign remaining_money = remaining | money
+  assign progress_message = block.settings.progress_text | replace: '[amount]', remaining_money
+-%}
+
+<free-shipping-bar
+  class="shipping-bar"
+  data-threshold="{{ threshold_cents }}"
+  data-currency="{{ cart.currency.iso_code }}"
+  data-progress-text="{{ block.settings.progress_text | escape }}"
+  data-success-text="{{ block.settings.success_text | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <p class="shipping-bar__text">
+    {%- if remaining > 0 -%}
+      {{ progress_message }}
+    {%- else -%}
+      {{ block.settings.success_text }}
+    {%- endif -%}
+  </p>
+  <div
+    class="shipping-bar__track"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="{{ percent }}"
+  >
+    <div class="shipping-bar__fill" style="width: {{ percent }}%;"></div>
+  </div>
+</free-shipping-bar>
+
+{% stylesheet %}
+  .shipping-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #F3EADD;
+    border-radius: 12px;
+  }
+  .shipping-bar__text {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+  .shipping-bar__track {
+    height: 6px;
+    background: #E2D3BE;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .shipping-bar__fill {
+    height: 100%;
+    background: #5B5E3A;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class FreeShippingBar extends HTMLElement {
+    connectedCallback() {
+      this.onCartUpdate = async (event) => {
+        const pending = event.promise ?? event.detail?.promise;
+        // Refresh even if the cart update failed, so the bar shows the real cart.
+        await Promise.resolve(pending).catch(() => {});
+        this.refresh();
+      };
+      document.addEventListener('shopify:cart:lines-update', this.onCartUpdate);
+    }
+
+    disconnectedCallback() {
+      document.removeEventListener('shopify:cart:lines-update', this.onCartUpdate);
+    }
+
+    async refresh() {
+      this.setAttribute('aria-busy', 'true');
+      const cart = await fetch('/cart.js').then((res) => res.json());
+      const threshold = Number(this.dataset.threshold);
+      const remaining = threshold - cart.total_price;
+      const percent = Math.min(100, Math.round((cart.total_price / threshold) * 100));
+
+      const money = new Intl.NumberFormat(document.documentElement.lang || 'en', {
+        style: 'currency',
+        currency: this.dataset.currency,
+      }).format(remaining / 100);
+
+      this.querySelector('.shipping-bar__text').textContent =
+        remaining > 0 ? this.dataset.progressText.replace('[amount]', money) : this.dataset.successText;
+      this.querySelector('.shipping-bar__fill').style.width = percent + '%';
+      this.querySelector('.shipping-bar__track').setAttribute('aria-valuenow', percent);
+    }
+  }
+
+  if (!customElements.get('free-shipping-bar')) {
+    customElements.define('free-shipping-bar', FreeShippingBar);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Free shipping bar",
+  "settings": [
+    {
+      "type": "number",
+      "id": "threshold",
+      "label": "Free shipping threshold",
+      "default": 50
+    },
+    {
+      "type": "text",
+      "id": "progress_text",
+      "label": "Message before threshold",
+      "info": "Use [amount] for the amount left",
+      "default": "Add [amount] more for free shipping"
+    },
+    {
+      "type": "text",
+      "id": "success_text",
+      "label": "Message after threshold",
+      "default": "You've unlocked free shipping"
+    }
+  ],
+  "presets": [{ "name": "Free shipping bar" }]
+}
+{% endschema %}
