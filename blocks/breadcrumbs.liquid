@@ -1,0 +1,74 @@
+{% doc %}
+  Breadcrumbs for product pages: Home / Collection / Product.
+  Uses the collection from the URL if there is one, otherwise the product's first collection.
+{% enddoc %}
+
+{%- liquid
+  assign product = closest.product
+  assign crumb_collection = collection
+
+  if crumb_collection == blank and product
+    for item in product.collections
+      unless item.handle == 'frontpage' or item.handle == 'all'
+        assign crumb_collection = item
+        break
+      endunless
+    endfor
+  endif
+-%}
+
+{%- if product -%}
+  <nav class="breadcrumbs" aria-label="Breadcrumb" {{ block.shopify_attributes }}>
+    <ol class="breadcrumbs__list">
+      <li><a href="{{ routes.root_url }}">Home</a></li>
+      {%- if crumb_collection -%}
+        <li><a href="{{ crumb_collection.url }}">{{ crumb_collection.title }}</a></li>
+      {%- endif -%}
+      {%- if block.settings.show_current -%}
+        <li><span aria-current="page">{{ product.title }}</span></li>
+      {%- endif -%}
+    </ol>
+  </nav>
+{%- endif -%}
+
+{% stylesheet %}
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: #5C5952;
+  }
+  .breadcrumbs__list li + li::before {
+    content: '/';
+    margin-inline-end: 8px;
+  }
+  .breadcrumbs__list a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .breadcrumbs__list a:hover {
+    text-decoration: underline;
+  }
+  .breadcrumbs__list [aria-current='page'] {
+    color: var(--color-foreground, #2B2A26);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Breadcrumbs",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_current",
+      "label": "Show product name",
+      "default": true
+    }
+  ],
+  "presets": [{ "name": "Breadcrumbs" }]
+}
+{% endschema %}

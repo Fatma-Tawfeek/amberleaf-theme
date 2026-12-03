@@ -9,6 +9,51 @@
  */
 {
   "sections": {
+    "section_bkpVhV": {
+      "type": "section",
+      "blocks": {
+        "breadcrumbs_cmrBfY": {
+          "type": "breadcrumbs",
+          "name": "Breadcrumbs",
+          "settings": {
+            "show_current": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "breadcrumbs_cmrBfY"
+      ],
+      "name": "t:names.custom_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 15,
+        "padding-block-end": 15
+      }
+    },
     "main": {
       "type": "product-information",
       "blocks": {
@@ -612,6 +657,11 @@
       "block_order": [
         "disclosures_g9mWze"
       ],
+      "custom_css": [
+        ".product-media-container {border: 1px solid rgb(91 94 58 / 0.14);}",
+        ".slideshow-controls__thumbnail {border: 1px solid rgb(91 94 58 / 0.2); border-radius: 12px;}",
+        ".slideshow-controls__thumbnail[aria-selected='true'] {border: 2px solid #5B5E3A;}"
+      ],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -745,9 +795,9 @@
               "name": "t:names.product_card_media",
               "settings": {
                 "image_ratio": "adapt",
-                "border": "none",
+                "border": "solid",
                 "border_width": 1,
-                "border_opacity": 100,
+                "border_opacity": 14,
                 "border_color": "",
                 "border_radius": 18,
                 "padding-block-start": 0,
@@ -893,6 +943,7 @@
     }
   },
   "order": [
+    "section_bkpVhV",
     "main",
     "product_recommendations_qggXJq"
   ]
