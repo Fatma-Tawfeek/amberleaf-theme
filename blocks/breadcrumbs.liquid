@@ -1,6 +1,7 @@
 {% doc %}
-  Breadcrumbs for product pages: Home / Collection / Product.
-  Uses the collection from the URL if there is one, otherwise the product's first collection.
+  Breadcrumbs.
+  Product page: Home / Collection / Product.
+  Collection page: Home / Collection.
 {% enddoc %}
 
 {%- liquid
@@ -17,15 +18,20 @@
   endif
 -%}
 
-{%- if product -%}
+{%- if product or crumb_collection -%}
   <nav class="breadcrumbs" aria-label="Breadcrumb" {{ block.shopify_attributes }}>
     <ol class="breadcrumbs__list">
       <li><a href="{{ routes.root_url }}">Home</a></li>
-      {%- if crumb_collection -%}
-        <li><a href="{{ crumb_collection.url }}">{{ crumb_collection.title }}</a></li>
-      {%- endif -%}
-      {%- if block.settings.show_current -%}
-        <li><span aria-current="page">{{ product.title }}</span></li>
+
+      {%- if product -%}
+        {%- if crumb_collection -%}
+          <li><a href="{{ crumb_collection.url }}">{{ crumb_collection.title }}</a></li>
+        {%- endif -%}
+        {%- if block.settings.show_current -%}
+          <li><span aria-current="page">{{ product.title }}</span></li>
+        {%- endif -%}
+      {%- else -%}
+        <li><span aria-current="page">{{ crumb_collection.title }}</span></li>
       {%- endif -%}
     </ol>
   </nav>

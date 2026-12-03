@@ -36,14 +36,16 @@
 
 {% stylesheet %}
   .collection-tabs__list {
-    display: flex;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
   .collection-tabs__list::-webkit-scrollbar {
     display: none;
   }
@@ -61,6 +63,7 @@
     text-decoration: none;
     white-space: nowrap;
     transition: background-color 0.2s, color 0.2s;
+    flex: none;
   }
   .collection-tabs__tab:hover {
     background: #EFE3D2;
@@ -73,6 +76,12 @@
     font-size: 0.8125rem;
     opacity: 0.7;
   }
+  .shopify-block:has(> .collection-tabs),
+.collection-tabs {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
 {% endstylesheet %}
 
 {% schema %}
