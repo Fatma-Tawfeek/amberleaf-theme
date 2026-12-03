@@ -308,7 +308,7 @@
                         "letter_spacing": "normal",
                         "case": "none",
                         "wrap": "pretty",
-                        "text_color": "#5C5952",
+                        "text_color": "#5c5952",
                         "background": false,
                         "background_color": "#00000026",
                         "corner_radius": 0,
@@ -393,6 +393,13 @@
               },
               "blocks": {}
             },
+            "skin_type_badges": {
+              "type": "skin-type-badges",
+              "settings": {
+                "heading": "Suits these skin types"
+              },
+              "blocks": {}
+            },
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
@@ -454,6 +461,15 @@
                 }
               },
               "block_order": []
+            },
+            "free_shipping_bar": {
+              "type": "free-shipping-bar",
+              "settings": {
+                "threshold": 50,
+                "progress_text": "Add [amount] more for free shipping",
+                "success_text": "You've unlocked free shipping"
+              },
+              "blocks": {}
             },
             "accordion_3VDAxF": {
               "type": "accordion",
@@ -579,22 +595,6 @@
                 "accordion_row_bnMM7N",
                 "accordion_row_G38PpL"
               ]
-            },
-            "free_shipping_bar": {
-              "type": "free-shipping-bar",
-              "settings": {
-                "threshold": 50,
-                "progress_text": "Add [amount] more for free shipping",
-                "success_text": "You've unlocked free shipping"
-              },
-              "blocks": {}
-            },
-            "skin_type_badges": {
-              "type": "skin-type-badges",
-              "settings": {
-                "heading": "Suits these skin types"
-              },
-              "blocks": {}
             }
           },
           "block_order": [
@@ -848,11 +848,20 @@
                 "product_title_xUiLVa",
                 "price_w3bexc"
               ]
+            },
+            "custom_liquid_XnCjJ6": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "{%- assign skin_types = closest.product.metafields.custom.skin_type.value -%}\n{%- if skin_types != blank -%}\n  <p style=\"margin: 0; font-size: 0.875rem; color: #5C5952;\">\n    {%- if skin_types.size >= 5 -%}\n      All skin types\n    {%- else -%}\n      {{ skin_types | join: ', ' | downcase }} skin\n    {%- endif -%}\n  </p>\n{%- endif -%}"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "product_card_gallery_DNizbJ",
-            "product_card_group_RkDTka"
+            "product_card_group_RkDTka",
+            "custom_liquid_XnCjJ6"
           ]
         }
       },
