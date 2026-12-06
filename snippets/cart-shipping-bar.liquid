@@ -1,0 +1,64 @@
+{% doc %}
+  Free shipping progress bar for the cart drawer.
+  Re-rendered by Horizon through the Section Rendering API on every cart change, so no JS is needed.
+
+  @param {number} [threshold] - Free shipping threshold in the store currency (default 50)
+{% enddoc %}
+
+{%- liquid
+  assign threshold = threshold | default: 50
+  assign threshold_cents = threshold | times: 100
+  assign total = cart.total_price
+  assign remaining = threshold_cents | minus: total
+  assign percent = total | times: 100 | divided_by: threshold_cents
+  if percent > 100
+    assign percent = 100
+  endif
+-%}
+
+<div class="cart-shipping-bar">
+  <p class="cart-shipping-bar__text">
+    {%- if remaining > 0 -%}
+      Add {{ remaining | money }} more for free shipping
+    {%- else -%}
+      You've unlocked free shipping
+    {%- endif -%}
+  </p>
+  <div
+    class="cart-shipping-bar__track"
+    role="progressbar"
+    aria-label="Progress to free shipping"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="{{ percent }}"
+  >
+    <div class="cart-shipping-bar__fill" style="width: {{ percent }}%;"></div>
+  </div>
+</div>
+
+<style>
+  .cart-shipping-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 var(--cart-drawer-padding, 20px) 15px;
+    padding: 14px 16px;
+    background: #F3EADD;
+    border-radius: 12px;
+  }
+  .cart-shipping-bar__text {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+  .cart-shipping-bar__track {
+    height: 6px;
+    border-radius: 999px;
+    background: #E2D3BE;
+    overflow: hidden;
+  }
+  .cart-shipping-bar__fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #5B5E3A;
+  }
+</style>
