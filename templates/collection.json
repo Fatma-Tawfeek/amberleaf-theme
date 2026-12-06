@@ -359,14 +359,49 @@
                 "show_badge": true,
                 "badge_tag": "bestseller",
                 "badge_label": "Bestseller",
-                "show_meta": true
+                "show_meta": false
               },
               "blocks": {}
+            },
+            "buy_buttons_Cl7mQa": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": true
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "disabled": true,
+                  "settings": {},
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button-custom",
+                    "custom_button_background": "rgba(0,0,0,0)",
+                    "custom_button_text": "#5B5E3A",
+                    "custom_button_border": "#5B5E3A"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "disabled": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
             }
           },
           "block_order": [
             "card-gallery",
-            "amberleaf_card_info_K3wDBp"
+            "amberleaf_card_info_K3wDBp",
+            "buy_buttons_Cl7mQa"
           ]
         }
       },
