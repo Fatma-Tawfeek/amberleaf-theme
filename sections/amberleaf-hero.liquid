@@ -1,0 +1,537 @@
+{%- liquid
+  assign s = section.settings
+-%}
+
+<section class="al-hero" aria-labelledby="al-hero-title-{{ section.id }}">
+  <div class="al-hero__inner">
+    <div class="al-hero__text">
+      {%- if s.eyebrow != blank -%}
+        <p class="al-hero__eyebrow">{{ s.eyebrow }}</p>
+      {%- endif -%}
+
+      <h1 id="al-hero-title-{{ section.id }}" class="al-hero__title">
+        <span class="al-hero__line al-hero__line--pill">
+          {{- s.line_1 -}}
+          {%- if s.pill_image != blank -%}
+            {{ s.pill_image | image_url: width: 240 | image_tag: class: 'al-hero__pill', alt: '', loading: 'eager' }}
+          {%- endif -%}
+        </span>
+        <span class="al-hero__line al-hero__line--accent">{{ s.line_2 }}</span>
+        <span class="al-hero__line">{{ s.line_3 }}</span>
+      </h1>
+
+      {%- if s.button_label != blank -%}
+        <a href="{{ s.button_link | default: routes.all_products_collection_url }}" class="al-hero__cta">
+          {{ s.button_label }}
+          <span class="al-hero__cta-icon" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </span>
+        </a>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="al-hero__stats">
+          {%- for block in section.blocks -%}
+            <div class="al-hero__stat" {{ block.shopify_attributes }}>
+              <p class="al-hero__stat-value">
+                {{- block.settings.value -}}
+                <span>{{ block.settings.suffix }}</span>
+              </p>
+              <p class="al-hero__stat-label">{{ block.settings.label | newline_to_br }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="al-hero__visual">
+      <svg
+        class="al-hero__sparkle al-hero__sparkle--lg"
+        aria-hidden="true"
+        viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0Z" /></svg>
+      <svg
+        class="al-hero__sparkle al-hero__sparkle--sm"
+        aria-hidden="true"
+        viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0Z" /></svg>
+      <div class="al-hero__arch" aria-hidden="true"></div>
+      {%- if s.main_image != blank -%}
+        {{ s.main_image | image_url: width: 900 | image_tag: class: 'al-hero__product', alt: s.main_image.alt, loading: 'eager', fetchpriority: 'high' }}
+      {%- endif -%}
+      {%- if s.badge_value != blank -%}
+        <div class="al-hero__badge">
+          <span class="al-hero__badge-value">{{ s.badge_value }}</span>
+          <span class="al-hero__badge-label">{{ s.badge_label }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="al-hero__side">
+      {%- if s.side_image != blank -%}
+        {{ s.side_image | image_url: width: 480 | image_tag: class: 'al-hero__side-image', alt: s.side_image.alt, loading: 'lazy' }}
+      {%- endif -%}
+      <div class="al-hero__side-text">
+        {%- if s.side_heading != blank -%}
+          <p class="al-hero__side-heading">{{ s.side_heading | newline_to_br }}</p>
+        {%- endif -%}
+        {%- if s.side_text != blank -%}
+          <p class="al-hero__side-body">{{ s.side_text }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .al-hero {
+    --al-olive: #5B5E3A;
+    --al-terracotta: #C8693A;
+    --al-eyebrow: #9E4F27;
+    --al-muted: #5C5952;
+    --al-cream: #F6EEE3;
+    --al-bg: #F9F4EC;
+    --al-serif: var(--font-heading--family, 'Lora', serif);
+  }
+  .al-hero__inner {
+    max-width: var(--page-width, 90rem);
+    margin: 0 auto;
+    padding: 40px var(--page-margin, 40px) 72px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+  }
+
+  /* Text column */
+  .al-hero__text {
+    flex: 1 1 400px;
+    min-width: 0;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .al-hero__eyebrow {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--al-eyebrow);
+  }
+  .al-hero__title {
+    margin: 0;
+    font-family: var(--al-serif);
+    font-weight: 600;
+    font-size: clamp(2.75rem, 4.9vw, 4.375rem);
+    line-height: 1.11;
+    letter-spacing: -0.02em;
+  }
+  .al-hero__line {
+    display: block;
+  }
+  .al-hero__line--pill {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .al-hero__line--accent {
+    font-style: italic;
+    color: var(--al-terracotta);
+  }
+  .al-hero__pill {
+    width: 120px;
+    height: 60px;
+    border-radius: 30px;
+    object-fit: cover;
+  }
+  .al-hero__cta {
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 6px 6px 6px 28px;
+    border: 1px solid var(--al-olive);
+    border-radius: 999px;
+    color: var(--al-olive);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s
+    , color 0.2s;
+  }
+  .al-hero__cta:hover {
+    background: var(--al-olive);
+    color: var(--al-cream);
+  }
+  .al-hero__cta-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: var(--al-terracotta);
+    color: var(--al-cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .al-hero__stats {
+    display: flex;
+    gap: 32px;
+    padding-top: 28px;
+    border-top: 1px solid rgb(91 94 58 / 0.25);
+  }
+  .al-hero__stat + .al-hero__stat {
+    padding-left: 32px;
+    border-left: 1px solid rgb(91 94 58 / 0.25);
+  }
+  .al-hero__stat-value {
+    margin: 0 0 6px;
+    font-family: var(--al-serif);
+    font-weight: 600;
+    font-size: 3rem;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--al-olive);
+  }
+  .al-hero__stat-value span {
+    color: var(--al-terracotta);
+  }
+  .al-hero__stat-label {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--al-muted);
+  }
+
+  /* Center visual */
+  .al-hero__visual {
+    flex: 0 0 440px;
+    max-width: 100%;
+    height: 600px;
+    position: relative;
+  }
+  .al-hero__arch {
+    position: absolute;
+    left: 40px;
+    top: 110px;
+    width: 360px;
+    height: 470px;
+    border-radius: 180px;
+    background: #EFC39D;
+  }
+  .al-hero__product {
+    position: absolute;
+    left: 10px;
+    top: -10px;
+    width: 420px;
+    height: 560px;
+    object-fit: contain;
+  }
+  .al-hero__sparkle {
+    position: absolute;
+    fill: var(--al-olive);
+  }
+  .al-hero__sparkle--lg {
+    left: 0;
+    top: 150px;
+    width: 44px;
+    height: 44px;
+  }
+  .al-hero__sparkle--sm {
+    left: 52px;
+    top: 210px;
+    width: 22px;
+    height: 22px;
+  }
+  .al-hero__badge {
+    position: absolute;
+    left: 320px;
+    top: 80px;
+    width: 124px;
+    height: 124px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: var(--al-olive);
+    border: 6px solid var(--al-bg);
+    color: var(--al-cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .al-hero__badge-value {
+    font-family: var(--al-serif);
+    font-weight: 600;
+    font-size: 1.875rem;
+    line-height: 1.1;
+  }
+  .al-hero__badge-label {
+    font-size: 0.8125rem;
+  }
+
+  /* Right column */
+  .al-hero__side {
+    flex: 1 1 220px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .al-hero__side-image {
+    width: 220px;
+    height: 260px;
+    object-fit: cover;
+  }
+  .al-hero__side-text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 260px;
+  }
+  .al-hero__side-heading {
+    margin: 0;
+    font-family: var(--al-serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.625rem;
+    line-height: 1.23;
+    color: var(--al-olive);
+  }
+  .al-hero__side-body {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--al-muted);
+  }
+
+  /* Mobile */
+  @media (max-width: 749px) {
+    .al-hero__inner {
+      padding: 24px 20px 40px;
+      gap: 24px;
+    }
+    .al-hero__text {
+      gap: 24px;
+    }
+    .al-hero__pill {
+      width: 88px;
+      height: 44px;
+    }
+    .al-hero__stats {
+      gap: 24px;
+      padding-top: 18px;
+    }
+    .al-hero__stat + .al-hero__stat {
+      padding-left: 24px;
+    }
+    .al-hero__stat-value {
+      font-size: 2.5rem;
+    }
+    .al-hero__stat-label {
+      font-size: 0.875rem;
+    }
+
+    .al-hero__visual {
+      flex-basis: 100%;
+      height: 420px;
+    }
+    .al-hero__arch {
+      left: 50%;
+      top: 70px;
+      width: 250px;
+      height: 340px;
+      margin-left: -125px;
+      border-radius: 125px;
+    }
+    .al-hero__product {
+      left: 50%;
+      top: -8px;
+      width: 300px;
+      height: 400px;
+      margin-left: -150px;
+    }
+    .al-hero__sparkle--lg {
+      left: 8px;
+      top: 110px;
+      width: 32px;
+      height: 32px;
+    }
+    .al-hero__sparkle--sm {
+      left: 44px;
+      top: 152px;
+      width: 16px;
+      height: 16px;
+    }
+    .al-hero__badge {
+      left: auto;
+      right: 0;
+      top: 48px;
+      width: 96px;
+      height: 96px;
+      border-width: 5px;
+    }
+    .al-hero__badge-value {
+      font-size: 1.4375rem;
+    }
+    .al-hero__badge-label {
+      font-size: 0.6875rem;
+    }
+
+    .al-hero__side {
+      flex-direction: row;
+      align-items: center;
+      gap: 18px;
+    }
+    .al-hero__side-image {
+      width: 140px;
+      height: 165px;
+      flex: none;
+    }
+    .al-hero__side-heading {
+      font-size: 1.375rem;
+    }
+    .al-hero__side-body {
+      font-size: 0.9375rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+  {
+    "name": "Amberleaf hero",
+    "tag": "section",
+    "class": "al-hero-section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Text"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Botanical skincare"
+      },
+      {
+        "type": "text",
+        "id": "line_1",
+        "label": "Heading line 1",
+        "default": "Rooted in"
+      },
+      {
+        "type": "image_picker",
+        "id": "pill_image",
+        "label": "Small image after line 1"
+      }, {
+        "type": "text",
+        "id": "line_2",
+        "label": "Heading line 2 (italic, terracotta)",
+        "default": "nature,"
+      }, {
+        "type": "text",
+        "id": "line_3",
+        "label": "Heading line 3",
+        "default": "warm on skin."
+      }, {
+        "type": "text",
+        "id": "button_label",
+        "label": "Button label",
+        "default": "Shop the collection"
+      }, {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button link"
+      }, {
+        "type": "header",
+        "content": "Product image"
+      }, {
+        "type": "image_picker",
+        "id": "main_image",
+        "label": "Product cut-out (transparent PNG)"
+      }, {
+        "type": "text",
+        "id": "badge_value",
+        "label": "Badge value",
+        "default": "100%"
+      }, {
+        "type": "text",
+        "id": "badge_label",
+        "label": "Badge label",
+        "default": "Cruelty-free"
+      }, {
+        "type": "header",
+        "content": "Side image"
+      }, {
+        "type": "image_picker",
+        "id": "side_image",
+        "label": "Image"
+      }, {
+        "type": "textarea",
+        "id": "side_heading",
+        "label": "Heading",
+        "default": "Melts in.\nNo greasy feel."
+      }, {
+        "type": "text",
+        "id": "side_text",
+        "label": "Text",
+        "default": "Rich textures that sink in fast and leave skin soft."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "stat",
+        "name": "Stat",
+        "settings": [
+          {
+            "type": "text",
+            "id": "value",
+            "label": "Number",
+            "default": "98"
+          }, {
+            "type": "text",
+            "id": "suffix",
+            "label": "Suffix (terracotta)",
+            "default": "%"
+          }, {
+            "type": "textarea",
+            "id": "label",
+            "label": "Label",
+            "default": "Plant-based\ningredients"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 3,
+    "presets": [
+      {
+        "name": "Amberleaf hero",
+        "blocks": [
+          {
+            "type": "stat",
+            "settings": {
+              "value": "98",
+              "suffix": "%",
+              "label": "Plant-based\ningredients"
+            }
+          }, {
+            "type": "stat",
+            "settings": {
+              "value": "0",
+              "suffix": "%",
+              "label": "Parabens or\nsynthetic fragrance"
+            }
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}
