@@ -1,0 +1,53 @@
+{% doc %}
+  Click handler for the "+ Add" buttons in cart-upsell.
+  Uses event delegation on document, so it keeps working after Horizon re-renders the drawer.
+{% enddoc %}
+
+<script>
+  if (!window.amberleafCartUpsell) {
+    window.amberleafCartUpsell = true;
+
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-upsell-add]');
+      if (!button) return;
+
+      const variantId = Number(button.dataset.variantId);
+      button.setAttribute('aria-busy', 'true');
+
+      const request = fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          items: [{ id: variantId, quantity: 1 }],
+          sections: 'cart-drawer-section',
+          sections_url: window.location.pathname,
+        }),
+      })
+        .then((response) => {
+          if (!response.ok) throw new Error('Could not add the product');
+          return response.json();
+        })
+        .then(async (data) => {
+          const cart = await fetch('/cart.js').then((response) => response.json());
+          return {
+            cart: { totalQuantity: cart.item_count },
+            detail: { sections: data.sections, itemCount: cart.item_count },
+          };
+        });
+
+      const updateEvent = new Event('shopify:cart:lines-update', { bubbles: true });
+      Object.assign(updateEvent, {
+        action: 'add',
+        context: 'cart',
+        lines: [{ merchandiseId: `gid://shopify/ProductVariant/${variantId}`, quantity: 1 }],
+        promise: request,
+      });
+      document.dispatchEvent(updateEvent);
+
+      request.catch((error) => {
+        console.error(error);
+        button.removeAttribute('aria-busy');
+      });
+    });
+  }
+</script>

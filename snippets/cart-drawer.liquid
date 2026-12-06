@@ -114,6 +114,8 @@
               {% render 'cart-shipping-bar', threshold: 50 %}
                 <scroll-hint class="cart-drawer__items">
                   {% render 'cart-products', context: 'drawer' %}
+                  {%- # Amberleaf: complete your routine -%}
+                  {% render 'cart-upsell', limit: 2 %}
                 </scroll-hint>
 
                 <div class="cart-drawer__summary">
@@ -128,6 +130,8 @@
             section_id: 'cart-drawer-section'
           %}
         </div>
+        {%- # Amberleaf: upsell add-to-cart handler -%}
+{% render 'cart-upsell-script' %}
       </cart-drawer-component>
     </dialog>
   </theme-drawer>

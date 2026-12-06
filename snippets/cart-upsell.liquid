@@ -1,0 +1,76 @@
+{% doc %}
+  "Complete your routine" in the cart drawer.
+  Picks complementary products (Search & Discovery) of the cart items that are not already in the cart.
+
+  @param {number} [limit] - How many products to show (default 2)
+{% enddoc %}
+
+{%- liquid
+  assign limit = limit | default: 2
+  assign in_cart = cart.items | map: 'product_id' | join: ','
+  assign in_cart = ',' | append: in_cart | append: ','
+  assign picked = ','
+  assign count = 0
+
+  for item in cart.items
+    assign recs = item.product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
+    for rec in recs
+      if count >= limit
+        break
+      endif
+      assign key = ',' | append: rec.id | append: ','
+      unless in_cart contains key or picked contains key or rec.available == false
+        assign picked = picked | append: rec.id | append: ','
+        assign count = count | plus: 1
+      endunless
+    endfor
+  endfor
+-%}
+
+{%- if count > 0 -%}
+  <section class="cart-upsell" aria-labelledby="cart-upsell-title">
+    <h3 id="cart-upsell-title" class="cart-upsell__title">Complete your <em>routine</em></h3>
+    <ul class="cart-upsell__list">
+      {%- for item in cart.items -%}
+        {%- assign recs = item.product.metafields['shopify--discovery--product_recommendation'].complementary_products.value -%}
+        {%- for rec in recs -%}
+          {%- assign key = ',' | append: rec.id | append: ',' -%}
+          {%- if picked contains key -%}
+            {%- assign picked = picked | replace: key, ',' -%}
+            <li class="cart-upsell__item">
+              {{ rec.featured_image | image_url: width: 160 | image_tag: class: 'cart-upsell__image', alt: '', loading: 'lazy' }}
+              <div class="cart-upsell__info">
+                <a href="{{ rec.url }}" class="cart-upsell__name">{{ rec.title }}</a>
+                <span class="cart-upsell__price">{{ rec.price | money }}</span>
+              </div>
+              <button
+                type="button"
+                class="cart-upsell__add"
+                data-upsell-add
+                data-variant-id="{{ rec.selected_or_first_available_variant.id }}"
+                aria-label="Add {{ rec.title | escape }} to bag"
+              >
+                + Add
+              </button>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endif -%}
+
+<style>
+  .cart-upsell { display: flex; flex-direction: column; gap: 12px; padding: 24px 0 8px; }
+  .cart-upsell__title { margin: 0; font-size: 1.1875rem; }
+  .cart-upsell__title em { font-style: italic; color: #C8693A; }
+  .cart-upsell__list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .cart-upsell__item { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 14px; background: #F3EADD; }
+  .cart-upsell__image { width: 60px; height: 60px; flex: none; object-fit: cover; border-radius: 10px; }
+  .cart-upsell__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .cart-upsell__name { font-size: 0.875rem; font-weight: 500; color: inherit; text-decoration: none; }
+  .cart-upsell__price { font-size: 0.875rem; color: #5B5E3A; }
+  .cart-upsell__add { flex: none; height: 40px; padding: 0 16px; border: 1px solid #5B5E3A; border-radius: 999px; background: transparent; color: #5B5E3A; font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; }
+  .cart-upsell__add:hover { background: #5B5E3A; color: #F6EEE3; }
+  .cart-upsell__add[aria-busy='true'] { opacity: 0.6; pointer-events: none; }
+</style>
