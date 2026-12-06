@@ -728,7 +728,7 @@
                         "width": 18,
                         "link": "",
                         "open_in_new_tab": false,
-                        "icon_color": "#5B5E3A"
+                        "icon_color": "#5b5e3a"
                       },
                       "blocks": {}
                     },
@@ -746,7 +746,7 @@
                         "letter_spacing": "normal",
                         "case": "none",
                         "wrap": "pretty",
-                        "text_color": "#5B5E3A",
+                        "text_color": "#5b5e3a",
                         "background": false,
                         "background_color": "#00000026",
                         "corner_radius": 0,
@@ -810,7 +810,7 @@
                         "width": 18,
                         "link": "",
                         "open_in_new_tab": false,
-                        "icon_color": "#5B5E3A"
+                        "icon_color": "#5b5e3a"
                       },
                       "blocks": {}
                     },
@@ -828,7 +828,7 @@
                         "letter_spacing": "normal",
                         "case": "none",
                         "wrap": "pretty",
-                        "text_color": "#5B5E3A",
+                        "text_color": "#5b5e3a",
                         "background": false,
                         "background_color": "#00000026",
                         "corner_radius": 0,
@@ -892,7 +892,7 @@
                         "width": 18,
                         "link": "",
                         "open_in_new_tab": false,
-                        "icon_color": "#5B5E3A"
+                        "icon_color": "#5b5e3a"
                       },
                       "blocks": {}
                     },
@@ -910,7 +910,7 @@
                         "letter_spacing": "normal",
                         "case": "none",
                         "wrap": "pretty",
-                        "text_color": "#5B5E3A",
+                        "text_color": "#5b5e3a",
                         "background": false,
                         "background_color": "#00000026",
                         "corner_radius": 0,
@@ -954,7 +954,7 @@
       "custom_css": [
         ".product-media-container {border: 1px solid rgb(91 94 58 / 0.14);}",
         ".slideshow-controls__thumbnail {border: 1px solid rgb(91 94 58 / 0.2); border-radius: 12px;}",
-        ".slideshow-controls__thumbnail[aria-selected='true'] {border: 2px solid #5B5E3A;}"
+        ".slideshow-controls__thumbnail[aria-selected=\"true\"] {border: 2px solid #5b5e3a;}"
       ],
       "settings": {
         "content_width": "content-center-aligned",
@@ -1101,111 +1101,22 @@
               },
               "blocks": {}
             },
-            "product_card_group_RkDTka": {
-              "type": "_product-card-group",
-              "name": "t:names.group",
+            "amberleaf_card_info_Fz3QnW": {
+              "type": "_amberleaf-card-info",
+              "name": "Amberleaf card info",
               "settings": {
-                "content_direction": "row",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "space-between",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "link": "",
-                "open_in_new_tab": false,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "product_title_xUiLVa": {
-                  "type": "product-title",
-                  "name": "t:names.product_title",
-                  "settings": {
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "h5",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 4,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "price_w3bexc": {
-                  "type": "price",
-                  "settings": {
-                    "show_sale_price_first": true,
-                    "show_installments": false,
-                    "show_tax_info": false,
-                    "type_preset": "h5",
-                    "width": "fit-content",
-                    "alignment": "left",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "text_color": "#5b5e3a",
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "product_title_xUiLVa",
-                "price_w3bexc"
-              ]
-            },
-            "custom_liquid_XnCjJ6": {
-              "type": "custom-liquid",
-              "name": "t:names.custom_liquid",
-              "settings": {
-                "custom_liquid": "{%- assign skin_types = closest.product.metafields.custom.skin_type.value -%}\n{%- if skin_types != blank -%}\n  <p style=\"margin: 0; font-size: 0.875rem; color: #5C5952;\">\n    {%- if skin_types.size >= 5 -%}\n      All skin types\n    {%- else -%}\n      {{ skin_types | join: ', ' | downcase }} skin\n    {%- endif -%}\n  </p>\n{%- endif -%}"
+                "show_tagline": true,
+                "show_badge": true,
+                "badge_tag": "bestseller",
+                "badge_label": "Bestseller",
+                "show_meta": true
               },
               "blocks": {}
             }
           },
           "block_order": [
             "product_card_gallery_DNizbJ",
-            "product_card_group_RkDTka",
-            "custom_liquid_XnCjJ6"
+            "amberleaf_card_info_Fz3QnW"
           ]
         }
       },
