@@ -1,0 +1,62 @@
+{% doc %}
+  A row of small text chips (e.g. key botanicals). One chip per line in the setting.
+{% enddoc %}
+
+{%- assign chips = block.settings.items | newline_to_br | split: '<br />' -%}
+
+{%- if block.settings.items != blank -%}
+  <ul
+    class="text-chips"
+    {% if block.settings.label != blank %}aria-label="{{ block.settings.label | escape }}"{% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- for chip in chips -%}
+      {%- assign chip_text = chip | strip -%}
+      {%- if chip_text != blank -%}
+        <li class="text-chips__item">{{ chip_text }}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% stylesheet %}
+  .text-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .text-chips__item {
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #EFE3D2;
+    font-size: 0.9375rem;
+  }
+  @media (max-width: 749px) {
+    .text-chips__item { font-size: 0.875rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Text chips",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "items",
+      "label": "Chips",
+      "info": "One chip per line.",
+      "default": "Saffron\nChamomile\nRosehip\nOat & honey\nOlive leaf"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible label",
+      "default": "Key botanicals"
+    }
+  ],
+  "presets": [{ "name": "Text chips" }]
+}
+{% endschema %}
